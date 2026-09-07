@@ -1,12 +1,18 @@
-from pathlib import Path
 import sys
+from pathlib import Path
+from collections import Counter
+from typing import Generator, Callable
 
 
 # скрипт для аналізу файлів логів.
 def parse_log_line(line: str) -> dict:  # Функція для парсингу рядків логу.)
 
     log_list = []
-    with open(line, 'r') as file:
+    with open(line, 'r') as file:   # ПЕРЕРОБИТИ, Зробити за допомогою "yield"
+        # ~\python_core_2-0\m_05_functional_programming_and_embedded_modules_python\return_generator.py 
+        
+        
+        
         for line in file:
             line_list = line.split(' ')
             log_dict = {}
